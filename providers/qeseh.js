@@ -6,7 +6,7 @@
  * extracts direct HLS/MP4 URLs exposed by that episode's player page.
  */
 var SITE_NAME="Qeseh";
-var BASE_URL="https://wwv.qeseh.com";
+var BASE_URL="https://qeseh.net";
 var PROVIDER="CVN-"+SITE_NAME;
 var TMDB_KEY="8265bd1679663a7ea12ac168da84d2e8";
 var UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36";
@@ -111,7 +111,7 @@ function getStreams(tmdbId,mediaType,season,episode){
    return fetchPage(BASE_URL+"/?s="+encodeURIComponent(q)).then(function(search){
     var links=getAnchors(search.html,search.url),direct=[],series=[],seen={};
     links.forEach(function(a){
-     if(!/https?:/i.test(a.url)||a.url.indexOf(new URL(BASE_URL).hostname)<0||/مدبلج/i.test(a.title))return;
+     if(!/https?:/i.test(a.url)||a.url.indexOf(new URL(BASE_URL).hostname)<0)return;
      var sc=0;titles.forEach(function(t){sc=Math.max(sc,score(a.title,t));});
      if(sc<45)return;
      var n=episodeNumber(a.title+" "+a.url);
@@ -143,7 +143,7 @@ function getStreams(tmdbId,mediaType,season,episode){
     var u=urls[i++];
     return fetchPage(u,BASE_URL+"/").then(function(p){
      var heading=(p.html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)||[""])[0];
-     if(/مدبلج/i.test(strip(heading)))return;
+     
      var titleText=strip(heading)+" "+strip((p.html.match(/<title\b[^>]*>[\s\S]*?<\/title>/i)||[""])[0]);
      var best=0;titles.forEach(function(t){best=Math.max(best,score(titleText,t));});
      if(best<35)return;
