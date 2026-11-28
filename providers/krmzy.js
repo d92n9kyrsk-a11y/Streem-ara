@@ -84,7 +84,7 @@ function searchResult(html, titles, baseUrl) {
   var wanted = titles.map(normalize).filter(Boolean);
   while ((m = re.exec(html)) !== null) {
     var href = absoluteUrl(m[1], baseUrl);
-    if (!href || !/^https?:\/\/(?:www\.)?krmzy\.(?:co|net)\//i.test(href)) continue;
+    if (!href || !/^https?:\/\/(?:www\.)?krmzi-tv\.com\//i.test(href)) continue;
     if (/\/(category|tag|page|author|wp-content|wp-admin)\b/i.test(href)) continue;
     var label = normalize(m[2]);
     var hay = normalize(label + " " + href);
@@ -105,7 +105,7 @@ function findEpisode(html, season, episode, baseUrl) {
   var m, fallback = null;
   while ((m = re.exec(html)) !== null) {
     var href = absoluteUrl(m[1], baseUrl);
-    if (!href || !/^https?:\/\/(?:www\.)?krmzy\.(?:co|net)\//i.test(href)) continue;
+    if (!href || !/^https?:\/\/(?:www\.)?krmzi-tv\.com\//i.test(href)) continue;
     var label = stripTags(m[2]) + " " + href;
     var ep = label.match(/(?:الحلقة|الحلقه|حلقة|حلقه|episode|ep)[\s._:-]*0*(\d{1,4})(?!\d)/i);
     if (!ep || parseInt(ep[1], 10) !== target) continue;
