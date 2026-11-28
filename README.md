@@ -1,6 +1,6 @@
 # Arabic Stream Providers
 
-A Nuvio repository for Arabic-subtitled streaming sources, with each returned playable stream shown as a selectable server when supported by the Nuvio player.
+A Nuvio repository for Turkish and Arabic streaming sources, including Arabic-subtitled and Arabic-dubbed editions where available.
 
 ## Install in Nuvio
 
@@ -11,16 +11,16 @@ In Nuvio, open **Settings → Content & Discovery → Plugins → Add Repository
 
 ## Providers
 
-- **Krmzy** — Turkish series and films.
-- **3isk | قصة عشق** — Turkish series and films.
-- **AlooyTV** — subtitles-only results; dubbed results are filtered.
-- **ShoofLive** — searches the catalog and checks the selected episode's player page.
-- **Qeseh | قصة عشق** — searches the series and episode pages.
-- **TopCinema** — searches series, episode pages, and available watch servers.
+- **Krmzy** — current domain `krmzi-tv.com`; Turkish series.
+- **3isk | قصة عشق** — current domain `3iskk.xyz`; Turkish series and films, including dubbed catalogue entries.
+- **AlooyTV** — current watch host discovered from its official links page; accepts both dubbed and Arabic-subtitled editions.
+- **ShoofLive** — `shooflive.watch`; searches the catalogue and selected episode player, including dubbed entries.
+- **Qeseh | قصة عشق** — `qeseh.net`; searches series and episode pages.
+- **TopCinema** — current domains `topcinemaa.tv` / `topcinemaa.vip`; searches series, episode pages, and watch servers.
 
 ## Validation status
 
-The manifest now registers all six provider files. ShoofLive and Qeseh also received a small runtime-reference fix. This confirms repository wiring only; it does **not** confirm that all sites return playable streams. Each provider still needs an in-app Nuvio test for the exact title, season, episode, server list, and playback.
+The manifest registers all six provider files. Domains and edition filters have been refreshed, including restoring dubbed results in AlooyTV, ShoofLive, Qeseh, and TopCinema. Repository wiring and live page availability do not guarantee that every title, episode, embed, or player is playable; verify each provider in Nuvio.
 
 ## Notes
 
