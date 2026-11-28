@@ -2,7 +2,7 @@
 // Searches the user-specified Krmzy website and extracts publicly exposed media URLs.
 // Requires Nuvio to expose TMDB_API_KEY globally for title lookup.
 
-var BASE_URLS = ["https://krmzy.co", "https://krmzy.net"];
+var BASE_URLS = ["https://krmzi-tv.com"];
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36";
 // Public TMDB application key fallback; override with Nuvio global key when available.
 var DEFAULT_TMDB_KEY = "8265bd1679663a7ea12ac168da84d2e8";
