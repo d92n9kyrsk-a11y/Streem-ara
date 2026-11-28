@@ -1,14 +1,14 @@
 {
   "name": "Arabic Stream Providers",
   "description": "Arabic-subtitled streaming sources for Nuvio",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "author": "Community",
   "scrapers": [
     {
       "id": "shooflive",
       "name": "ShoofLive | شوف لايف",
-      "description": "Primary source: Arabic-subtitled series and episode servers",
-      "version": "0.1.4",
+      "description": "Arabic-subtitled and dubbed series and episode servers",
+      "version": "0.1.5",
       "author": "Community",
       "supportedTypes": [
         "movie",
@@ -28,8 +28,8 @@
     {
       "id": "krmzy",
       "name": "CVN-Krmzy | قرمزي",
-      "description": "Turkish series and films with Arabic subtitles",
-      "version": "0.1.3",
+      "description": "Turkish series with Arabic subtitles",
+      "version": "0.1.4",
       "author": "Community",
       "supportedTypes": [
         "movie",
@@ -49,8 +49,8 @@
     {
       "id": "3isk",
       "name": "3isk | قصة عشق",
-      "description": "Turkish series and films with Arabic subtitles",
-      "version": "0.1.0",
+      "description": "Turkish series and films, including Arabic-subtitled and dubbed editions",
+      "version": "0.1.1",
       "author": "Community",
       "supportedTypes": [
         "movie",
@@ -70,8 +70,8 @@
     {
       "id": "alooytv",
       "name": "CVN-AlooyTV | علوي تي في",
-      "description": "Turkish original audio with Arabic subtitles; excludes dubbed editions",
-      "version": "0.1.6",
+      "description": "Turkish series with Arabic subtitles and Arabic-dubbed editions",
+      "version": "0.1.7",
       "author": "Community",
       "supportedTypes": [
         "movie",
@@ -91,8 +91,8 @@
     {
       "id": "qeseh",
       "name": "Qeseh | قصة عشق",
-      "description": "Turkish series with Arabic subtitles",
-      "version": "0.1.2",
+      "description": "Turkish series with Arabic subtitles and dubbed editions where available",
+      "version": "0.1.3",
       "author": "Community",
       "supportedTypes": [
         "movie",
@@ -113,7 +113,7 @@
       "id": "topcinema",
       "name": "TopCinema | توب سينما",
       "description": "Series and films with Arabic subtitles",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "Community",
       "supportedTypes": [
         "tv"
