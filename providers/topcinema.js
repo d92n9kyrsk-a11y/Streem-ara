@@ -7,7 +7,7 @@
  * are returned.
  */
 var PROVIDER="CVN-TopCinema";
-var BASES=["https://web6.topcinema.fan","https://topcinema.fan"];
+var BASES=["https://topcinemaa.tv","https://topcinemaa.vip"];
 var TMDB_KEY="8265bd1679663a7ea12ac168da84d2e8";
 var UA="Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36";
 
@@ -84,7 +84,7 @@ function getStreams(tmdbId,mediaType,season,episode){
    var q=titles[idx++];
    return fetchPage(base+"/search/?query="+encodeURIComponent(q)+"&type=all",base+"/").then(function(sp){
     var cards=links(sp.html,sp.url),best=null,bestScore=0;
-    cards.forEach(function(a){if(/مدبلج/i.test(a.title))return;var s=0;titles.forEach(function(t){s=Math.max(s,score(a.title,t));});if(s>bestScore){best=a;bestScore=s;}});
+    cards.forEach(function(a){var s=0;titles.forEach(function(t){s=Math.max(s,score(a.title,t));});if(s>bestScore){best=a;bestScore=s;}});
     if(!best||bestScore<40)return searchNext();
     return fetchPage(best.url,sp.url).then(function(detail){
      var seasonLinks=links(detail.html,detail.url).filter(function(a){return /season|الموسم/i.test(a.title)||/allseasonss/i.test(a.tag);});
