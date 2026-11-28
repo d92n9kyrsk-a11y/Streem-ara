@@ -8,11 +8,7 @@
 
 var PROVIDER = "CVN-AlooyTV";
 var BASES = [
-  "https://ac.alooytv16.com",
-  "https://c.alooytv16.com",
-  "https://a.alooytv16.com",
-  "https://fa.alooytv16.xyz",
-  "https://h.alooytv16.com"
+  "https://bh.alooy-tv.xyz"
 ];
 var HUB = "https://fitnur.com/alooytv";
 var TMDB_KEY = "8265bd1679663a7ea12ac168da84d2e8";
@@ -89,7 +85,7 @@ function discoverBase() {
   var i=0;
   function next(){
     if(i>=BASES.length) return fetchText(HUB).then(function(p){
-      var links=p.html.match(/https?:\\?\/\\?\/[a-z0-9.-]*alooytv16\\?\.[a-z]+[^"'\\s<>]*/gi)||[];
+      var links=p.html.match(/https?:\\?\/\\?\/[a-z0-9.-]*alooy-tv\\?\.[a-z]+[^"'\\s<>]*/gi)||[];
       for(var j=0;j<links.length;j++){var u=abs(links[j].replace(/\\\//g,"/"),p.url);if(u)return new URL(u).origin;}
       throw new Error("No active Alooy domain found");
     });
@@ -139,7 +135,7 @@ function findSeries(html,base,titles) {
     var linkEvidence=x.title+" "+x.raw;
     var evidence=linkEvidence+" "+x.context;
     // A nearby card can describe a different edition; reject dubbing only on this link.
-    if(isDubbed(linkEvidence) || !isTranslated(evidence)) return;
+    if(!isDubbed(linkEvidence) && !isTranslated(evidence)) return;
     var best=0;
     for(var i=0;i<titles.length;i++) best=Math.max(best,score(x.title,titles[i]));
     if(best<42) return;
@@ -186,7 +182,7 @@ function getStreams(tmdbId, mediaType, season, episode) {
         if(!series) return searchNext();
         return fetchText(series.url).then(function(sp){
           var seriesLabels=pageLabels(sp.html);
-          if(isDubbed(seriesLabels) || !isTranslated(seriesLabels+" "+sp.html.slice(0,5000))) return searchNext();
+          if(!isDubbed(seriesLabels) && !isTranslated(seriesLabels+" "+sp.html.slice(0,5000))) return searchNext();
           if(isMovie) return [series.url];
           var eps=episodeLinks(sp.html,sp.url||series.url,Number(episode));
           if(!eps.length) return [];
@@ -200,13 +196,13 @@ function getStreams(tmdbId, mediaType, season, episode) {
             return fetchText(epUrl).then(function(ep){
               // Require positive Arabic-subtitle evidence on the episode itself.
               var episodeLabels=pageLabels(ep.html);
-              if(isDubbed(episodeLabels) || !isTranslated(episodeLabels+" "+ep.html.slice(0,5000))) return nextEpisode();
+              if(!isDubbed(episodeLabels) && !isTranslated(episodeLabels+" "+ep.html.slice(0,5000))) return nextEpisode();
               var media=extractMedia(ep.html,ep.url||epUrl);
               media.forEach(function(u){
                 streams.push({
                   name:PROVIDER+" - AlooyTV",
-                  title:"AlooyTV | "+(u.match(/\.m3u8/i)?"HLS":"MP4"),
-                  url:u,quality:"auto",language:"tr",
+                  title:"AlooyTV | "+(isDubbed(episodeLabels)?"Arabic Dub":"Turkish Audio / Arabic Subs")+" | "+(u.match(/\.m3u8/i)?"HLS":"MP4"),
+                  url:u,quality:"auto",language:isDubbed(episodeLabels)?"ar":"tr",
                   type:u.match(/\.m3u8/i)?"hls":"mp4",
                   headers:{"User-Agent":UA,"Referer":ep.url||epUrl},
                   subtitles:[]
