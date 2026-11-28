@@ -182,7 +182,8 @@ function getStreams(tmdbId, mediaType, season, episode) {
         if(!series) return searchNext();
         return fetchText(series.url).then(function(sp){
           var seriesLabels=pageLabels(sp.html);
-          if(!isDubbed(seriesLabels) && !isTranslated(seriesLabels+" "+sp.html.slice(0,5000))) return searchNext();
+          var seriesEvidence=seriesLabels+" "+sp.html.slice(0,5000);
+          if(!isDubbed(seriesEvidence) && !isTranslated(seriesEvidence)) return searchNext();
           if(isMovie) return [series.url];
           var eps=episodeLinks(sp.html,sp.url||series.url,Number(episode));
           if(!eps.length) return [];
@@ -196,13 +197,15 @@ function getStreams(tmdbId, mediaType, season, episode) {
             return fetchText(epUrl).then(function(ep){
               // Require positive Arabic-subtitle evidence on the episode itself.
               var episodeLabels=pageLabels(ep.html);
-              if(!isDubbed(episodeLabels) && !isTranslated(episodeLabels+" "+ep.html.slice(0,5000))) return nextEpisode();
+              var episodeEvidence=episodeLabels+" "+ep.html.slice(0,5000);
+              var episodeIsDubbed=isDubbed(episodeEvidence);
+              if(!episodeIsDubbed && !isTranslated(episodeEvidence)) return nextEpisode();
               var media=extractMedia(ep.html,ep.url||epUrl);
               media.forEach(function(u){
                 streams.push({
                   name:PROVIDER+" - AlooyTV",
-                  title:"AlooyTV | "+(isDubbed(episodeLabels)?"Arabic Dub":"Turkish Audio / Arabic Subs")+" | "+(u.match(/\.m3u8/i)?"HLS":"MP4"),
-                  url:u,quality:"auto",language:isDubbed(episodeLabels)?"ar":"tr",
+                  title:"AlooyTV | "+(episodeIsDubbed?"Arabic Dub":"Turkish Audio / Arabic Subs")+" | "+(u.match(/\.m3u8/i)?"HLS":"MP4"),
+                  url:u,quality:"auto",language:episodeIsDubbed?"ar":"tr",
                   type:u.match(/\.m3u8/i)?"hls":"mp4",
                   headers:{"User-Agent":UA,"Referer":ep.url||epUrl},
                   subtitles:[]
